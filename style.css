@@ -1,0 +1,98 @@
+/* * Custom Stylesheet for Yukta's Professional Portfolio 
+ * Applies dark theme, glassmorphism, and neon glow effects.
+ */
+
+/* Custom Variables */
+:root {
+    --primary-bg: #0a0a0a; /* Deep Black */
+    --secondary-bg: rgba(255, 255, 255, 0.05); /* Glass Base - very slight white tint */
+    --highlight-color-pink: #d946ef; /* Fuchsia 500 */
+    --highlight-color-blue: #3b82f6; /* Blue 500 */
+    --text-color: #f3f4f6; /* Light Text */
+}
+
+/* Base Styles */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--primary-bg); 
+    color: var(--text-color);
+    min-height: 100vh;
+    /* Optional subtle background gradient for texture */
+    background-image: radial-gradient(circle at 50% 10%, rgba(217, 70, 239, 0.08) 0%, transparent 40%);
+}
+
+/* Glassmorphism Card Style with Pink Shadow */
+.glass-card {
+    background: var(--secondary-bg);
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    /* Pink Shadow for the 'black mix pink' effect */
+    box-shadow: 0 0 10px rgba(217, 70, 239, 0.3), 0 8px 32px 0 rgba(0, 0, 0, 0.5); 
+}
+
+/* Navigation Link Styling */
+.nav-link {
+    position: relative;
+    transition: color 0.3s, text-shadow 0.3s, transform 0.1s;
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+/* Hover Light Effect (Blue/Red Mix) */
+.nav-link:hover, .project-card:hover {
+    color: #fff;
+    /* Stronger glow on hover: blue and pink/red mix */
+    text-shadow: 0 0 8px var(--highlight-color-blue), 0 0 15px var(--highlight-color-pink); 
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    font-weight: 700;
+    color: #fff;
+    border-bottom: 3px solid var(--highlight-color-pink); /* Active Pink Line */
+    text-shadow: 0 0 5px var(--highlight-color-pink);
+}
+
+/* Section Title Glow */
+.section-title {
+    color: var(--highlight-color-blue);
+    text-shadow: 0 0 5px var(--highlight-color-blue);
+}
+
+/* Project Card Hover Effect */
+.project-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border-color: #3f3f46; /* Slate 700 */
+}
+.project-card:hover {
+    /* Strong Red/Blue/Pink Glow on border */
+    border-color: var(--highlight-color-pink);
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.4), 0 0 20px rgba(59, 130, 246, 0.4), 0 0 30px rgba(217, 70, 239, 0.6); 
+}
+
+/* Custom image placeholder styling to mimic the oval/blob shape */
+.image-placeholder {
+    width: 300px;
+    height: 350px;
+    background: rgba(217, 70, 239, 0.2); /* Semi-transparent Pink base */
+    border-radius: 50% 70% 30% 60% / 60% 30% 70% 40%;
+    position: relative;
+    /* Animation pulse using pink and blue */
+    animation: pulse-glow 3s infinite alternate;
+    box-shadow: 
+        0 0 10px var(--highlight-color-blue), /* A small blue glow */
+        0 0 25px var(--highlight-color-blue), /* A medium blue glow */
+        0 0 40px rgba(59, 130, 246, 0.6);   /* A wide, soft blue glow */
+}
+
+@keyframes pulse-glow {
+    from { box-shadow: 0 0 10px var(--highlight-color-pink), 0 0 20px rgba(217, 70, 239, 0.4); }
+    to { box-shadow: 0 0 10px var(--highlight-color-blue), 0 0 20px rgba(59, 130, 246, 0.4); }
+}
+
+/* Utility to ensure section links jump smoothly */
+html {
+    scroll-behavior: smooth;
+}
